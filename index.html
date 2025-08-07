@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا - TechLearn Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #10b981;
+            --error: #ef4444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f1f5f9;
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 1000px;
+            width: 100%;
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .contact-info {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-info::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            z-index: 0;
+        }
+        
+        .contact-info-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+        
+        .logo img {
+            height: 40px;
+            margin-left: 10px;
+        }
+        
+        .contact-info h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        
+        .contact-info p {
+            opacity: 0.9;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            flex-shrink: 0;
+        }
+        
+        .info-text h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .info-text p {
+            margin: 0;
+            opacity: 0.8;
+            font-size: 14px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .contact-form {
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .form-header {
+            margin-bottom: 30px;
+        }
+        
+        .form-header h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .form-header p {
+            color: var(--gray);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background-color: #f8fafc;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            background-color: white;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+        }
+        
+        .form-footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--gray);
+        }
+        
+        /* تأثيرات التحقق */
+        .form-group.success .form-control {
+            border-color: var(--success);
+        }
+        
+        .form-group.error .form-control {
+            border-color: var(--error);
+        }
+        
+        .form-group .error-message {
+            color: var(--error);
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .form-group.error .error-message {
+            display: block;
+        }
+        
+        /* التصميم المتجاوب */
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info, .contact-form {
+                padding: 40px;
+            }
+            
+            .contact-info {
+                text-align: center;
+            }
+            
+            .info-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .info-icon {
+                margin-left: 0;
+                margin-bottom: 10px;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .contact-info, .contact-form {
+                padding: 30px 20px;
+            }
+            
+            .contact-info h2 {
+                font-size: 26px;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contact-container">
+        <!-- قسم معلومات التواصل -->
+        <div class="contact-info">
+            <div class="contact-info-content">
+                <a href="#" class="logo">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2933/2933245.png" alt="TechLearn Pro Logo">
+                    TechLearn Pro
+                </a>
+                
+                <h2>نتطلع لسماع منك!</h2>
+                
+                <p>لديك استفسار أو اقتراح؟ فريق الدعم لدينا متاح للإجابة على جميع أسئلتك. سنكون سعداء بالتواصل معك.</p>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="info-text">
+                        <h4>العنوان</h4>
+                        <p>الرياض، المملكة العربية السعودية</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="info-text">
+                        <h4>البريد الإلكتروني</h4>
+                        <p>info@techlearnpro.com</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="info-text">
+                        <h4>الهاتف</h4>
+                        <p>+966 12 345 6789</p>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم نموذج التواصل -->
+        <div class="contact-form">
+            <div class="form-header">
+                <h2>أرسل رسالة</h2>
+                <p>املأ النموذج وسنعاود الاتصال بك في أقرب وقت ممكن</p>
+            </div>
+            
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">الاسم الكامل</label>
+                    <input type="text" id="name" class="form-control" placeholder="أدخل اسمك" required>
+                    <span class="error-message">الاسم مطلوب</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" class="form-control" placeholder="أدخل بريدك الإلكتروني" required>
+                    <span class="error-message">بريد إلكتروني صحيح مطلوب</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">الموضوع (اختياري)</label>
+                    <input type="text" id="subject" class="form-control" placeholder="ما هو موضوع رسالتك؟">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">الرسالة</label>
+                    <textarea id="message" class="form-control" placeholder="أدخل رسالتك هنا..." required></textarea>
+                    <span class="error-message">الرسالة مطلوبة</span>
+                </div>
+                
+                <button type="submit" class="btn">إرسال الرسالة</button>
+                
+                <div class="form-footer">
+                    <p>جميع المعلومات المقدمة محمية وفق سياسة الخصوصية لدينا</p>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // التحقق من النموذج
+        const form = document.getElementById('contactForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const messageInput = document.getElementById('message');
+        
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            let isValid = true;
+            
+            // التحقق من الاسم
+            if (nameInput.value.trim() === '') {
+                setError(nameInput, 'الاسم مطلوب');
+                isValid = false;
+            } else {
+                setSuccess(nameInput);
+            }
+            
+            // التحقق من البريد الإلكتروني
+            if (emailInput.value.trim() === '') {
+                setError(emailInput, 'البريد الإلكتروني مطلوب');
+                isValid = false;
+            } else if (!isValidEmail(emailInput.value.trim())) {
+                setError(emailInput, 'بريد إلكتروني صحيح مطلوب');
+                isValid = false;
+            } else {
+                setSuccess(emailInput);
+            }
+            
+            // التحقق من الرسالة
+            if (messageInput.value.trim() === '') {
+                setError(messageInput, 'الرسالة مطلوبة');
+                isValid = false;
+            } else {
+                setSuccess(messageInput);
+            }
+            
+            // إذا كان النموذج صحيحاً
+            if (isValid) {
+                // هنا يمكنك إضافة كود إرسال النموذج
+                alert('تم إرسال الرسالة بنجاح! سنتواصل معك قريباً.');
+                form.reset();
+            }
+        });
+        
+        function setError(input, message) {
+            const formGroup = input.parentElement;
+            const errorMessage = formGroup.querySelector('.error-message');
+            
+            formGroup.classList.add('error');
+            formGroup.classList.remove('success');
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+        }
+        
+        function setSuccess(input) {
+            const formGroup = input.parentElement;
+            const errorMessage = formGroup.querySelector('.error-message');
+            
+            formGroup.classList.add('success');
+            formGroup.classList.remove('error');
+            errorMessage.style.display = 'none';
+        }
+        
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        // تأثيرات عند التركيز على الحقول
+        const formControls = document.querySelectorAll('.form-control');
+        
+        formControls.forEach(control => {
+            control.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            
+            control.addEventListener('blur', function() {
+                this.parentElement.classList.remove('focused');
+            });
+        });
+    </script>
+</body>
+</html>
